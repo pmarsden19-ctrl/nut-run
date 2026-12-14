@@ -33,11 +33,15 @@ These gadgets have their own world, "Autumn orchard" (six levels), between Night
 | Big celebrations: confetti and a dance on a three-star win | Done |
 | Black squirrel taunts you when he pinches a nut | Done |
 
-## 5. Proper sound — Later
+## 5. Proper sound — Done
 
-- Gentle background music for each world.
-- Squeaks, munches, rustling hedges, splashes.
-- A mute button.
+| Idea | Status |
+|---|---|
+| Gentle background music for each world, plus a music-box tune on the map | Done |
+| Squeaks, munches, rustling hedges, splashes, and a sound for every character and gadget | Done |
+| A mute button (map and every level), and a separate Music on/off switch | Done |
+
+All sound is made in the browser as the game runs, so there are no sound files to download. Ideas for later: a volume slider, or a few extra tunes per world.
 
 ## 6. Make your own levels — Later
 
@@ -52,3 +56,4 @@ These gadgets have their own world, "Autumn orchard" (six levels), between Night
 - Bigger board on iPad, with side controls in landscape.
 - Garden gadgets world and more squirrel personality (Dec 2026).
 - Hosted on GitHub Pages, with a squirrel Home Screen icon.
+- Proper sound: music for each world, sound effects and a mute button (Dec 2026).

@@ -18,6 +18,7 @@ A hand-drawn sliding puzzle game about a garden squirrel, built as a single `ind
 ## How the game is built
 
 - Everything is in `index.html`: the puzzle engine (first `<script>`), then the art (SVG symbols), the map, the board and the effects.
+- Sound is the `SND` block in `index.html`: Web Audio synthesis, no sound files. Effects are in `FX`; each world's tune is in `SONGS` (index 5 is the map). The mute and music settings are saved as `sound` and `music` in `nutrun.v1`.
 - Levels are 7 × 9 text grids in `WORLDS`. Letters: `#` hedge, `S` squirrel, `D` stump (home), `N` nut, `M` leaf pile, `W` pond, `P` pigeon, `C` crow, `B` black squirrel, `F`/`f` fox, `T` mushroom, `H` hedgehog, `E` bird table, `e` nut hidden in the bird table.
 - Every level must be solvable; `opt` is the fewest moves (three stars). Check new levels with the built-in `solve()` before adding them.
 - Saved progress lives in `localStorage` under `nutrun.v1`. Changing level order needs a migration so players keep their stars.

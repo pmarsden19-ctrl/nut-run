@@ -444,7 +444,9 @@ const sqStyle=b=>b?'--furD:#19181c;--fur:#2c2b30;--tail:#3d3b42;--belly:#6f6b74'
 const inner=k=>document.getElementById(k).innerHTML;
 const icon=k=>k=='sqB'?`<g style="${sqStyle(1)}">${inner('sq')}</g>`:k=='sq'?`<g style="${sqStyle(0)}">${inner('sq')}</g>`:`<g>${inner(k)}</g>`;
 // bring the title scene to life: swap symbol uses for inline copies
-document.querySelectorAll('.scene use').forEach(u=>{const id=u.getAttribute('href').slice(1);if(!['sq','robin','nut'].includes(id))return;const n=document.createElementNS('http://www.w3.org/2000/svg','svg');['x','y','width','height','transform','style'].forEach(a=>u.hasAttribute(a)&&n.setAttribute(a,u.getAttribute(a)));n.setAttribute('viewBox','0 0 100 100');n.style.setProperty('--dl',-Math.random()*4+'s');n.innerHTML=inner(id);u.replaceWith(n)});
+document.querySelectorAll('.scene use').forEach(u=>{const id=u.getAttribute('href').slice(1);if(!['sq','robin','nut'].includes(id))return;const n=document.createElementNS('http://www.w3.org/2000/svg','svg');['x','y','width','height','style'].forEach(a=>u.hasAttribute(a)&&n.setAttribute(a,u.getAttribute(a)));n.setAttribute('viewBox','0 0 100 100');n.style.setProperty('--dl',-Math.random()*4+'s');n.innerHTML=inner(id);
+ // older Safari ignores transform on an inner <svg>, so put it on a group around it
+ const t=u.getAttribute('transform');if(t){const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('transform',t);g.appendChild(n);u.replaceWith(g)}else u.replaceWith(n)});
 const starSvg=(on,sz)=>`<svg viewBox="0 0 100 100"><use href="#star" fill="${on?'#f6b62e':'#e6d8bd'}" stroke="${on?'#d98a12':'#d2c2a2'}"/></svg>`;
 // fence on title
 $('fence').innerHTML=Array.from({length:26},(_,k)=>`<use href="#pl" x="${k*32}"/>`).join('');

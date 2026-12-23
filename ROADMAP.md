@@ -58,3 +58,4 @@ All sound is made in the browser as the game runs, so there are no sound files t
 - Hosted on GitHub Pages, with a squirrel Home Screen icon.
 - Proper sound: music for each world, sound effects and a mute button (Dec 2026).
 - Restart whole game button in the map footer, with an "are you sure" step (Dec 2026).
+- Smoother levels on older iPads: the lawn grain is now a ready-made picture (Dec 2026).

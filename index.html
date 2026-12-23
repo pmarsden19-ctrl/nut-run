@@ -731,6 +731,12 @@ function hint(){if(!G||G.busy)return;clearHint();const left=G.limit-G.used;const
  if(!sol){say.textContent='Robin: I can’t see a way from here. Try Restart.';return}
  G.hint=true;SND.fx('robin');const d=sol[0],rot={u:0,r:90,d:180,l:270}[d];const a=sprite('arr','arrow');place(a,G.s.p);a.querySelector('svg').style.transform=`rotate(${rot}deg) translateY(-62%) scale(.7)`;G.sp.arrow=a;
  say.textContent=`Robin: try ${({u:'up',d:'down',l:'left',r:'right'})[d]}. Home in ${sol.length} from here.`}
+// On older iPads the map can stay painted at its old width after the screen turns, leaving a bare strip.
+// Hiding and showing it makes the browser rebuild it at the new size.
+let mapW=innerWidth,mapT=0;
+function redrawMap(){const m=$('map');if(!m.classList.contains('on'))return;const y=m.scrollTop;m.style.display='none';void m.offsetHeight;m.style.display='';m.scrollTop=y}
+addEventListener('resize',()=>{if(innerWidth==mapW)return;mapW=innerWidth;clearTimeout(mapT);mapT=setTimeout(redrawMap,250)});
+addEventListener('load',()=>setTimeout(redrawMap,300));
 function toMap(){clearTimeout(idleT);G=null;closeOv();$('play').classList.remove('on');$('map').classList.add('on');document.body.style.background='#cfe9b6';SND.music(5);drawMap();scrollCur()}
 $('mapBtn').onclick=toMap;$('undoBtn').onclick=undo;$('resetBtn').onclick=()=>G&&!G.busy&&startLevel(G.g);$('hintBtn').onclick=hint;
 // input

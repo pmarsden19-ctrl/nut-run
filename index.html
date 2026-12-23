@@ -318,7 +318,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
   <div class="tt"><h1>Nut Run</h1><p>Swipe the squirrel round the garden, gather every nut and get home to the stump.</p><div class="tally" id="tally"></div></div>
  </div>
  <div id="worlds"></div>
- <div class="foot"><span>Progress is saved on this iPad.</span><span class="fb"><button id="musBtn">Music: on</button><button id="unlockBtn">Unlock all levels (preview)</button></span></div>
+ <div class="foot"><span>Progress is saved on this iPad.</span><span class="fb"><button id="musBtn">Music: on</button><button id="unlockBtn">Unlock all levels (preview)</button><button id="wipeBtn">Restart whole game</button></span></div>
 </section>
 
 <section class="scr" id="play" aria-label="Level">
@@ -583,6 +583,11 @@ function drawMap(){
 $('worlds').addEventListener('click',e=>{const b=e.target.closest('.lv');if(b&&!b.classList.contains('lock')){SND.fx('tap');startLevel(+b.dataset.g)}});
 $('worlds').addEventListener('keydown',e=>{const b=e.target.closest&&e.target.closest('.lv');if(b&&(e.key=='Enter'||e.key==' ')&&!b.classList.contains('lock')){e.preventDefault();startLevel(+b.dataset.g)}});
 $('unlockBtn').onclick=()=>{save.all=!save.all;persist();drawMap()};
+// Wipes stars, unlocked levels and seen tips, after asking. Sound and music choices stay. The safe button comes first, as card() focuses it.
+$('wipeBtn').onclick=()=>{SND.fx('tap');
+ card(`<h3>Start all over again?</h3><p>This wipes every star and locks the levels again. You can’t undo it.</p><div class="btns"><button class="go" id="keepB">Keep my stars</button><button class="alt" id="wipeB">Wipe and restart</button></div>`);
+ $('keepB').onclick=closeOv;
+ $('wipeB').onclick=()=>{save.stars={};save.seen={};save.all=false;persist();closeOv();drawMap();$('map').scrollTop=0}};
 // ---- play
 let G=null;
 function hash(i){let s=i*2654435761%4294967296;return(s>>>8)%100}
